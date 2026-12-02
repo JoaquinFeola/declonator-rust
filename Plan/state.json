@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "updated": "2026-12-02T16:30:00Z",
+  "goal": "Declonator en Rust: app de escritorio para Windows que encuentra duplicados, los muestra en una lista que no se cuelga con decenas de miles de resultados y solo los envia a la Papelera si el usuario confirma",
+  "phases": [
+    {
+      "name": "build",
+      "status": "done",
+      "units": [
+        {
+          "id": 10,
+          "do": "Proyecto Rust + motor (tamano -> hash del comienzo -> hash completo, en paralelo) con tests",
+          "status": "done"
+        },
+        {
+          "id": 11,
+          "do": "Ventana egui: carpetas, buscar/cancelar con progreso, lista virtualizada de grupos, marcar",
+          "status": "done"
+        },
+        {
+          "id": 12,
+          "do": "Eliminacion de marcados con confirmacion, a la Papelera, con las mismas protecciones",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "name": "verify",
+      "status": "done",
+      "units": [
+        {
+          "id": 13,
+          "do": "Probar la app con 40.000 archivos / 20.000 grupos: responde; flujo No/Si de borrado",
+          "status": "done"
+        }
+      ]
+    }
+  ],
+  "approved": true,
+  "delegation": "ask",
+  "autonomy": {
+    "units": [
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "waiting_on": null,
+  "notes": [
+    "2026-12-02: el usuario pidio eliminar la version .NET (enviada a la Papelera) y rehacer en Rust; unidades 1-9 eran de esa version",
+    "Defecto que origino el cambio: la lista WPF agrupada creaba todas las filas (20.000 grupos: >90 s, 3 GB); la lista nueva dibuja solo lo visible (egui show_rows)",
+    "Verificado 2026-12-02: 18 tests OK, clippy limpio; 40.000 archivos/20.000 grupos en 0,9 s sin dejar de responder (150 MB); No/Si de borrado probados. Falta aceptacion del usuario"
+  ]
+}
